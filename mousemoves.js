@@ -2,37 +2,41 @@ import {delta} from './main.js';
 import {camera} from './main.js';
 import { renderer } from './main.js';
 
-camera.rotation.order = 'XYZ';
-
-let mausX = 0;
-let mausY = 0;
+let mouseX = 0;
+let mouseY = 0;
 
 const  sensitivity = 2;
 
 document.addEventListener('click', () => {
   renderer.domElement.requestPointerLock();
-  mausX = 0;
-  mausY = 0;
+  mouseX = 0;
+  mouseY = 0;
 });
 
 document.addEventListener('mousemove', (event) => {
   if(document.pointerLockElement === renderer.domElement){
-    mausX = event.movementX * 0.002;
-    mausY = event.movementY * 0.002;
+    mouseX = event.movementY * 0.002; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
+    mouseY = event.movementX * 0.002; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
   }
 });
 
 export function convertMovements(){
-  let directionX = mausX * sensitivity;
-  let directionY = mausY * sensitivity;
+camera.rotation.order = 'YXZ';
+  let directionX = mouseY * sensitivity; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
+  let directionY = mouseX * sensitivity; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
   
-  if (directionY > 0){
-   directionY = Math.min(mausY * sensitivity, Math.PI/2);
+  //make a limit for rotation
+  if (directionX > 0){
+   directionX = Math.min(mouseY * sensitivity, Math.PI/2);
   
-  }else if(directionY < 0){
-   directionY = Math.max(mausY * sensitivity, -(Math.PI/2)); 
+  }else if(directionX < 0){
+   directionX = Math.max(mouseY * sensitivity, -(Math.PI/2)); 
   }
 
   camera.rotation.x -= directionX;
   camera.rotation.y -= directionY;
+  
+  //reset so that it doesn't rotates every frame although the mouse doesn't moves
+  mouseX = 0;
+  mouseY = 0;
 }
