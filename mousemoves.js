@@ -1,4 +1,3 @@
-import {delta} from './main.js';
 import {camera} from './main.js';
 import { renderer } from './main.js';
 
@@ -15,23 +14,19 @@ document.addEventListener('click', () => {
 
 document.addEventListener('mousemove', (event) => {
   if(document.pointerLockElement === renderer.domElement){
-    mouseX = event.movementY * 0.002; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
-    mouseY = event.movementX * 0.002; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
+    mouseX = event.movementX * 0.002;
+    mouseY = event.movementY * 0.002;
   }
 });
 
 export function convertMovements(){
-camera.rotation.order = 'YXZ';
   let directionX = mouseY * sensitivity; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
   let directionY = mouseX * sensitivity; //thats not as in 2D(you move along the axis), here in 3D it rotatetes on the axis
   
   //make a limit for rotation
-  if (directionX > 0){
-   directionX = Math.min(mouseY * sensitivity, Math.PI/2);
-  
-  }else if(directionX < 0){
-   directionX = Math.max(mouseY * sensitivity, -(Math.PI/2)); 
-  }
+const limit = Math.PI / 2 - 0.1; // a bit under 90 degrees to avoid Gimbal Lock
+
+camera.rotation.x = Math.max(-limit, Math.min(limit, camera.rotation.x));
 
   camera.rotation.x -= directionX;
   camera.rotation.y -= directionY;
