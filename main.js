@@ -3,7 +3,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.118/examples/js
 
 import { setLights } from './world/light.js'; 
 import { loadTexture } from './world/ground.js';
-import {convertMovements} from './mousemoves.js'
+import {convertMovements} from './player/controls/mousemoves.js'
 const clock = new THREE.Clock();
 
 export const scene = new THREE.Scene(); 

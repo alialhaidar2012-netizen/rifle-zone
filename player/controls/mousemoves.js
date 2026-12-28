@@ -1,5 +1,5 @@
-import {camera} from './main.js';
-import { renderer } from './main.js';
+import {camera} from '../../main.js';
+import { renderer } from '../../main.js';
 
 let mouseX = 0;
 let mouseY = 0;
