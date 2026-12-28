@@ -3,12 +3,14 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.118/examples/js
 
 import { setLights } from './world/light.js'; 
 import { loadTexture } from './world/ground.js';
+import {convertMovements} from './mousemoves.js'
+const clock = new THREE.Clock();
 
 export const scene = new THREE.Scene(); 
 export const renderer = new THREE.WebGLRenderer();
-
-const clock = new THREE.Clock();
-const camera = new THREE.PerspectiveCamera(90, window.innerWidth / window.innerHeight, 0.1, 1000);
+export let delta;
+export const camera = new THREE.PerspectiveCamera(90, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.rotation.order = 'YXZ';
 
 setLights(scene);
 loadTexture(scene);
@@ -23,14 +25,14 @@ camera.position.set(0, 17, 5);
 
 function animate(){
    requestAnimationFrame(animate);
-
-   let delta = clock.getDelta();
    
+   delta = clock.getDelta();
    if(mixer){
     mixer.update(delta);
    }
     
-   controls.update();
+   convertMovements();
+
    renderer.render(scene, camera);
 }
 animate();
